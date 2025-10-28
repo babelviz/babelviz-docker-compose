@@ -1,0 +1,30 @@
+services:
+  babelviz-translator:
+    image: ghcr.io/babelviz/babelviz-translator:1.2.2
+    container_name: babelviz-translator
+    ports:
+      - "3000:3000"
+    volumes:
+      - babelviz-translator-data:/app/backend/data
+    env_file:
+      - .env
+    restart: always
+    user: "1000:1000"
+
+  babelviz-datapoints-translator:
+    image: ghcr.io/babelviz/babelviz-datapoints:1.0.1
+    container_name: babelviz-datapoints-translator
+    ports:
+      - "9004:9004"
+    volumes:
+      - babelviz-datapoints-translator-data:/app/data
+    env_file:
+      - .env
+    restart: always
+    depends_on:
+      - babelviz-translator
+    user: "1000:1000"
+
+volumes:
+  babelviz-translator-data:
+  babelviz-datapoints-translator-data:
