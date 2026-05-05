@@ -1,6 +1,6 @@
 services:
   babelviz-translator:
-    image: ghcr.io/babelviz/babelviz-translator:1.2.2
+    image: ghcr.io/babelviz/babelviz-translator:1.3
     container_name: babelviz-translator
     ports:
       - "3000:3000"
