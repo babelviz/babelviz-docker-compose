@@ -1,6 +1,6 @@
 services:
   babelviz-translator:
-    image: ghcr.io/babelviz/babelviz-translator:1.4.3
+    image: ghcr.io/babelviz/babelviz-translator:1.4.4
     container_name: babelviz-translator
     ports:
       - "3000:3000"
@@ -12,7 +12,7 @@ services:
     user: "1000:1000"
 
   babelviz-datapoints-translator:
-    image: ghcr.io/babelviz/babelviz-datapoints:1.1.0
+    image: ghcr.io/babelviz/babelviz-datapoints:1.1.1
     container_name: babelviz-datapoints-translator
     ports:
       - "9004:9004"
